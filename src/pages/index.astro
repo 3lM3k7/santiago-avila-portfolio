@@ -1,21 +1,300 @@
 ---
+import '../style.css';
+import Gallery from '../Gallery.astro';
 
+const reality = [
+  {
+    id: 'bedroom', name: 'First move', src: '/media/bedroom.png',
+    alt: 'The WASD keys appear beside the bed in a room lit by moonlight.',
+    caption: 'The first movement prompt appears where the player wakes up.'
+  },
+  {
+    id: 'chest', name: 'Search the chest', src: '/media/chest.png',
+    alt: 'Inside the chest, a screwdriver lies among letters, a clock and other keepsakes.',
+    caption: 'The screwdriver is tucked among keepsakes. Players drag it into a free slot.'
+  },
+  {
+    id: 'door', name: 'Locked door', src: '/media/door.png',
+    alt: 'The screwdriver moves from the inventory toward the lock on a blue door.',
+    caption: 'The revised instruction names the exact target: release on the lock.'
+  },
+  {
+    id: 'bridge', name: 'Bridge memory', src: '/media/bridge.png',
+    alt: 'Two friends share a quiet moment on a wooden bridge at night.',
+    caption: 'A memory takes over the whole screen, leaving the inventory behind.'
+  }
+];
+
+const lumen = [
+  {
+    id: 'practice', name: 'First exercise', src: '/media/practice.png',
+    alt: 'Lumen asks about museum pass prices, with a chart of changes in price and quantity.',
+    caption: 'A short exercise shows what the student can do without help.'
+  },
+  {
+    id: 'hint', name: 'A smaller prompt', src: '/media/hint.png',
+    alt: 'A prompt asks which value measures the response to the change in price.',
+    caption: 'A hint points to the relationship between the numbers, leaving the calculation open.'
+  },
+  {
+    id: 'transfer', name: 'A new example', src: '/media/lumen.png',
+    alt: 'A new exercise on workshop tickets uses different numbers for the same skill.',
+    caption: 'The follow-up changes the numbers to check whether the idea transfers.'
+  },
+  {
+    id: 'record', name: 'Session review', src: '/media/review.png',
+    alt: 'The session record summarizes both attempts and offers a choice to approve and save.',
+    caption: 'The student reviews what helped and decides whether to save the session.'
+  }
+];
+
+// Set this to an empty string to hide booking while keeping email available.
+const bookingUrl = 'https://calendar.app.google/1dMnPansEWdomzrU9';
+const profile = {
+  email: 'eld3k7@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/santiago-avila-mosquera-59640534b/',
+  github: 'https://github.com/3lM3k7',
+  cv: '/Santiago_Avila_CV.pdf'
+};
+const contact = 'mailto:' + profile.email + '?subject=Portfolio%20%7C%20Project%20inquiry';
+const website = 'https://santiago-avila-portfolio.pages.dev/';
 ---
-
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Santiago Avila | Portfolio</title>
-	</head>
-	<body>
-		<main>
-  			<h1>Santiago Avila</h1>
- 			<p>Interaction Designer & Junior Developer</p>
-  			<p>Portfolio coming soon.</p>
-		</main>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Santiago Avila | Interaction Designer &amp; Junior Developer</title>
+    <meta name="description" content="Santiago Avila is an interaction designer and junior developer in Bogotá. Explore Reality, a narrative game UX case study, and Lumen, a personal study tutor." />
+    <meta name="theme-color" content="#fff7e8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={website} />
+    <meta property="og:title" content="Santiago Avila • Ideas made playable" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={website} />
+    <meta property="og:image" content={website + "media/bridge.png"} />
+    <meta property="og:image:alt" content="A pixel art memory of two friends on a bridge in Reality." />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/fredoka.woff2" crossorigin />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a href="#top" class="logo" aria-label="Thiago — Santiago Avila, home">
+        <img width="33" height="57" src="/media/feather.svg" alt="" />thiago<span>.</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#notes">Notes</a>
+        <a class="outline" href="#contact">Get in touch <span aria-hidden="true"><svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="headline">
+        <svg class="split" preserveAspectRatio="none" viewBox="0 0 1440 700" aria-hidden="true">
+          <path fill="#071c33" d="M797 0 C714 121 892 326 737 510 C632 638 332 598 143 663 Q74 686 0 700 H1440 V0Z" />
+          <path fill="none" stroke="#0f7c7b" stroke-width="3.6" d="M772 -2 C696 116 864 324 718 497 C612 620 325 573 142 638 Q75 663 -12 680" />
+          <circle cx="142" cy="638" r="9" fill="#f27345" stroke="#fff7e8" stroke-width="4"/>
+        </svg>
+        <div class="hero-inner wrap">
+          <div class="hero-text">
+            <p class="eyebrow"><i></i> Santiago Avila <b>/</b> Bogotá, CO</p>
+            <h1 id="headline">Ideas made<br/><em>playable<span>.</span>
+              <svg aria-hidden="true" viewBox="0 0 402 35" preserveAspectRatio="none">
+                <path fill="#f27345" d="M4 21C121 3 278 0 394 10Q408 12 397 17C274 14 122 18 6 32Q-3 30 4 21Z"/>
+              </svg>
+            </em></h1>
+            <p class="intro">I’m an interaction designer and junior developer. I design how players learn to move, use objects and make choices in narrative games.</p>
+            <div class="actions">
+              <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+              <a class="underline" href={profile.cv} target="_blank" rel="noopener">View CV <span aria-hidden="true"><svg class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span><span class="sr"> (PDF, opens in a new tab)</span></a>
+            </div>
+          </div>
+          <figure class="showcase">
+            <svg class="rays" viewBox="0 0 90 74" fill="none" aria-hidden="true">
+              <path d="M6 56 36 9m-7 51L73 30M48 68l33-4" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+            <a href="/media/bridge.png" class="bridge-open" aria-label="Enlarge the bridge memory from Reality">
+              <img width="1536" height="864" fetchpriority="high" src="/media/bridge.png" alt="Two friends on a moonlit bridge, surrounded by trees and reflected light."/>
+            </a>
+            <figcaption>
+              <a href="#reality" aria-label="See the Reality case study">
+                <strong>Reality</strong><span>Memory on the bridge</span>
+                <span class="arrow" aria-hidden="true"><svg class="diagonal down" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="work" class="ink">
+        <div class="wrap">
+          <div class="section-title"><h2>Selected work<span>.</span></h2><div class="rule"></div><span class="count">01 — 02</span></div>
+          <article id="reality" class="case">
+            <div class="copy">
+              <p class="eyebrow">01 <b>/</b> FlyRank UX/UI capstone</p>
+              <h3>Reality</h3>
+              <p>A top-down narrative game about piecing together memories. My design challenge: teach players how to move and use objects without pulling them out of the story.</p>
+              <p class="meta">UX research · Interaction design · Figma</p>
+              <details>
+                <summary>Read the case study</summary>
+                <h4>What did players see?</h4>
+                <p>Both reviewers of my static wireframes recognized the projected WASD keys. At the door, one thought of dragging the screwdriver to the lock. The other looked for screws to remove.</p>
+                <h4>What changed?</h4>
+                <p>Moving the screwdriver closer to the lock would break the order in which items fill the inventory. I kept the order and made the drop target explicit in the door instructions.</p>
+                <h4>What’s next?</h4>
+                <p>Test the drag action in a playable version. Reading a still image can tell me what people expect, but it can’t tell me whether they can complete the action.</p>
+              </details>
+            </div>
+            <Gallery project="Reality" slides={reality} width="1536" height="864" credit="Interface studies · AI-assisted pixel art · Work in progress" />
+          </article>
+          <article class="case" id="lumen">
+            <div class="copy">
+              <p class="eyebrow">02 <b>/</b> Personal AI agent</p>
+              <h3>Lumen</h3>
+              <p>A study tutor that asks what you need to learn, how much time you have and what you already know. The next exercise depends on your last attempt.</p>
+              <p class="meta">Learning design · Interface design · Prototyping</p>
+              <details>
+                <summary>How the tutor adapts</summary>
+                <p>When a student gets stuck, Lumen starts with a smaller prompt. After a worked example, it asks for a new attempt with different numbers. That gives the student a way to check whether the idea transfers.</p>
+              </details>
+            </div>
+            <Gallery project="Lumen" slides={lumen} width="1366" height="800" credit="Working prototype · Personal study sessions" />
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="wrap about">
+        <div class="photo"><img src="/media/santiago.jpg" width="720" height="1240" loading="lazy" alt="Santiago Avila wearing glasses and a red jacket." /></div>
+        <div>
+          <p class="eyebrow"><i></i> About me</p>
+          <h2>I’m Santiago<span>.</span></h2>
+          <p>I study software development at Tiffin University and arts at Universidad de los Andes. In Bogotá, I also work with the OASIS group on virtual reality projects in Unity and C#.</p>
+          <p>I’m interested in working with indie teams on the small interactions that make a world feel believable.</p>
+          <div class="links">
+            <a href={profile.linkedin}>LinkedIn <svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+            <a href={profile.github}>GitHub <svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+            <a href={profile.cv}>CV (PDF) <svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <section id="notes" class="wrap notes">
+        <h2>Field notes<span>.</span></h2>
+        <details>
+          <summary><span>Why the hint counter resets</span></summary>
+          <p>Two players can spend the same amount of time in a room. One is exploring, while the other is stuck. Counting minutes alone would interrupt both.</p>
+          <p>In my Reality prototype, a failed attempt only counts for the current step. If you make seven mistakes before picking up the screwdriver, your first mistake at the lock is still your first. The pause icon lights up when a hint is ready. You choose when to read it.</p>
+        </details>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="wrap">
+          <h2>Let’s build something<br />playable<span>.</span></h2>
+          <div>
+            {bookingUrl && <a class="button" href={bookingUrl}>Book a call <svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></a>}
+            <a href={contact} class={bookingUrl ? "underline" : "button"}>Email me <span aria-hidden="true"><svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a>
+            <p>{profile.email}</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Santiago Avila Mosquera</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+    <dialog aria-labelledby="image-title" id="viewer">
+      <div class="viewer-heading">
+        <strong id="image-title"></strong>
+        <button type="button" class="zoom" aria-pressed="false" aria-label="Zoom image" title="Zoom image">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="vertical" d="M10 7v6"/>
+          </svg>
+        </button>
+        <form method="dialog"><button class="close" aria-label="Close image" autofocus>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button></form>
+      </div>
+      <div class="large-image" tabindex="0" aria-label="Image detail"></div>
+      <div class="viewer-footer">
+        <button type="button" class="previous" aria-label="Previous image">←</button>
+        <p class="description" aria-live="polite"></p>
+        <button type="button" class="next" aria-label="Next image">→</button>
+      </div>
+    </dialog>
+    <script>
+      const viewer = document.querySelector<HTMLDialogElement>('#viewer')!;
+      const title = viewer.querySelector('#image-title')!;
+      const description = viewer.querySelector('.description')!;
+      const imageArea = viewer.querySelector('.large-image')!;
+      let step: (by: number) => void;
+      const zoomButton = viewer.querySelector<HTMLButtonElement>('.zoom')!;
+      function setZoom(zoomed: boolean) {
+        zoomButton.setAttribute('aria-pressed',String(zoomed));
+        imageArea.classList.toggle('zoomed', zoomed);
+        imageArea.scrollLeft = (imageArea.scrollWidth - imageArea.clientWidth) / 2;
+        imageArea.scrollTop = (imageArea.scrollHeight - imageArea.clientHeight) / 2;
+      }
+      function toggleZoom() { setZoom(!imageArea.classList.contains('zoomed')); }
+      zoomButton.addEventListener('click', toggleZoom);
+      imageArea.addEventListener('click', e => { if (e.target instanceof HTMLImageElement) toggleZoom(); });
+
+      // The viewer and the thumbnail strip share a selection for each project.
+      for (const gallery of document.querySelectorAll<HTMLElement>('.gallery')) {
+        const figures = Array.from(gallery.querySelectorAll('figure'));
+        const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-index]'));
+        const project = gallery.dataset.project;
+        let index = 0;
+
+        function select(n: number) {
+          index = (n + figures.length) % figures.length;
+          figures.forEach((fig, i) => {
+            fig.hidden = i !== index;
+            thumbs[i].setAttribute('aria-pressed', String(i === index));
+          });
+        }
+
+        function open(n: number) {
+          step = (by) => {
+            select(index + by);
+            const large = figures[index].querySelector('img')!.cloneNode() as HTMLImageElement;
+            large.loading = 'eager';
+            imageArea.replaceChildren(large);
+            setZoom(false);
+            title.textContent = project + '  /  ' + (index + 1) + ' of ' + figures.length;
+            description.textContent = figures[index].querySelector('figcaption')!.textContent;
+          };
+          select(n);
+          step(0);
+          viewer.showModal();
+          viewer.addEventListener('close', () => {
+            if (document.activeElement === document.body) thumbs[index].focus({preventScroll:true});
+          }, {once:true});
+        }
+
+        thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => select(i)));
+        gallery.querySelector('.expand')!.addEventListener('click', () => open(index));
+        figures.forEach((figure, i) => figure.querySelector('a')!.addEventListener('click', e => {
+          e.preventDefault();
+          open(i);
+        }));
+        const bridge = figures.findIndex(figure => figure.id === 'bridge');
+        if (bridge >= 0) document.querySelector('.bridge-open')!.addEventListener('click', e => {
+          e.preventDefault();
+          open(bridge);
+        });
+        select(0);
+        gallery.classList.add('ready');
+      }
+
+      viewer.querySelector('.previous')!.addEventListener('click', () => step(-1));
+      viewer.querySelector('.next')!.addEventListener('click', () => step(1));
+      viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+      viewer.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
+      });
+    </script>
+  </body>
 </html>

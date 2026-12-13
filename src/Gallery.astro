@@ -1,0 +1,30 @@
+---
+const { project, slides, width, height, credit } = Astro.props;
+---
+<div class="gallery" data-project={project} aria-label={project + " gallery"} role="group">
+  <div class="slides">
+    {slides.map((slide, i) =>
+      <figure id={slide.id}>
+        <a class="art" href={slide.src} data-open={i} aria-label={'Enlarge ' + project + ': ' + slide.name}>
+          <img width={width} height={height} loading="lazy" src={slide.src} alt={slide.alt} />
+        </a>
+        <figcaption>{slide.caption}</figcaption>
+      </figure>
+    )}
+  </div>
+  <div class="filmstrip">
+    <div class="thumbs" role="group" aria-label={project + " screens"}>
+      {slides.map((slide, i) =>
+        <button type="button" data-index={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={slide.id} aria-label={slide.name} title={slide.name}>
+          <img src={slide.src} width={width} height={height} alt="" loading="lazy" />
+        </button>
+      )}
+    </div>
+    <button class="expand" type="button" aria-label={'Enlarge ' + project + ' image'} title="Enlarge image">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
+        <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+      </svg>
+    </button>
+  </div>
+  <p class="credit">{credit}</p>
+</div>
