@@ -17,6 +17,14 @@ Use a version of Node compatible with package.json (tested with Node 24). Instal
 - `package.json` lists Astro and the commands. `package-lock.json` pins installed packages. `astro.config.mjs` keeps Astro's static defaults. `tsconfig.json` configures editor/type checking. Those source files are not a visitor's web page. The host serves the generated dist directory.
 - `.gitignore` excludes local and generated files. Editor settings, development instructions and this README do not go into dist.
 
+## Reality · playable introduction
+
+The **Play the intro** link in the Reality case study opens `/reality/`. The files in `public/reality/` are copied into the static build. Keep the trailing slash for relative assets. `index.html` holds the scenes and controls, `game.css` scales a 1280 × 720 stage, and `game.js` handles movement, thoughts, inventory, interactions and hints. The scene art and sprites come from the Reality project. The bundled fonts are Silkscreen, Pixelify Sans and Kreon; each includes its license.
+
+To check the interaction, move with WASD or click a destination. Inspect with E or tap an object again when close. Collect the book and screwdriver in the chest by dragging or clicking. Tab closes the chest or toggles the inventory. At the door, try the book first: it must return to the bag. The screwdriver should release the lock. Open the door, listen to the friend, and choose Play again. P opens Pause. Keyboard alternatives: 1/2 pick items in the chest or select inventory slots, E tries a selection and Esc backs out.
+
+The browser holds the current inventory and failed attempts in memory. When allowed, sessionStorage holds one kitchen checkpoint until the dialogue ends, so a reload in that tab can resume the scene. No server receives moves or inventory data.
+
 ## Publishing and maintenance
 
 Cloudflare Pages builds from the main branch with `npm run build` and serves `dist`. Open the public address in a private window after a deployment. Check the image galleries, the CV and its return link, and the professional profiles. “Book a call” links to the public Google Calendar appointment page; verify it up to the time selection without making a booking.

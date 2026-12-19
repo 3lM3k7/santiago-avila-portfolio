@@ -80,6 +80,8 @@ h4 {font-size:1.35rem;margin-top:24px}
 .case .copy p:not(.eyebrow) {color:#e0e9ef;font-size:clamp(1rem,1.22vw,1.13rem);max-width:44ch}
 .meta,.credit {letter-spacing:.018em;text-transform:none}
 .case .copy .meta {margin-top:20px;font-size:.87rem;color:#b4c9d8}
+.case .play-intro {margin-top:23px;background:var(--aqua);color:var(--ink);box-shadow:0 4px 0 var(--teal)}
+.case .play-intro:hover {background:var(--paper);transform:translateY(-2px)}
 .case details {margin-top:26px}
 summary {list-style:none;font-weight:800;display:flex;align-items:center;gap:14px;line-height:1.35}
 summary::-webkit-details-marker {display:none}

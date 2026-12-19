@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1524">
+  <title>Reality · Play the introduction — Santiago Avila</title>
+  <meta name="description" content="Where am I? Explore a quiet bedroom in the playable introduction to Reality, a pixel art story by Santiago Avila.">
+  <link rel="icon" href="front.png">
+  <link rel="stylesheet" href="game.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main id="game" tabindex="0" aria-label="Reality. Press W, A, S or D to get up. You can also tap the room." aria-describedby="controls">
+    <div id="stage">
+      <div id="room" class="scene">
+        <img class="art" src="bedroom.png" width="1280" height="720" alt="A bedroom. A window casts blue light on the floor. A chest stands on the right; the door is at the bottom.">
+        <img id="sleep" src="sleep.png" width="203" height="143" alt="I wake up with a bandage around my head.">
+        <div id="player" hidden><img id="sprite" src="front.png" width="120" height="173" alt=""></div>
+        <button id="getup" aria-label="Get up">
+          <span class="directions"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+          <span class="caption">Move to get up</span>
+        </button>
+        <button class="key" id="interact" hidden>E</button>
+        <button class="key wide" id="bagkey" aria-label="Toggle inventory" hidden>Tab</button>
+        <button id="tabhelp" hidden><kbd class="wide">Tab</kbd><span class="caption">Open inventory</span></button>
+      </div>
+      <div id="chest" class="scene" hidden>
+        <img src="chest.png" class="art" width="1280" height="600" alt="Letters, folded cloth, a wooden horse, two books and a comb in the chest.">
+        <img id="fabric" src="fabric.svg" width="140" height="64" alt="" hidden>
+        <button id="findTool" class="pick" data-item="tool" aria-label="Collect screwdriver"></button>
+        <button id="findBook" class="pick" data-item="book" aria-label="Collect book"></button>
+        <span id="bookTaken" hidden aria-hidden="true">✓</span>
+        <p id="collectHelp" class="caption">Drag to move &nbsp;/&nbsp; Drop into a slot to collect</p>
+      </div>
+      <div id="door" class="scene" hidden>
+        <img src="door.png" class="art" width="1280" height="720" alt="Blue light falls across a door. The brass lock is on the right.">
+        <button id="lock" aria-label="Inspect lock"></button>
+        <button id="doorbag"><kbd class="wide">Tab</kbd><span class="caption">Open inventory</span></button>
+        <div id="gesture" hidden><img src="mouse.png" width="30" height="43" alt=""><span>1 · Click + hold</span><span>2 · Drag</span><span>3 · Release on lock</span></div>
+        <button id="open" hidden><kbd>E</kbd><span class="caption">Open door</span></button>
+      </div>
+      <div id="kitchen" class="scene" hidden>
+        <img src="kitchen.png" class="art" width="1280" height="720" alt="A friend stirs soup in the kitchen, his back turned to the room.">
+        <img id="listener" src="back.png" width="120" height="173" alt="">
+        <p id="saved" hidden>Autosaved</p>
+        <button id="dialogue" hidden>
+          <span class="portrait"><img src="friend.png" alt="A friend" width="444" height="148"></span>
+          <span class="line">Careful. It’s still hot.</span><span class="advance">End</span>
+        </button>
+      </div>
+      <button id="back" hidden>Back</button>
+      <div id="inventory" hidden>
+        <button id="toggle">Inventory · Tab</button>
+        <div id="slots" role="group" aria-label="Inventory"></div>
+      </div>
+      <div id="empty" hidden><b>Inventory empty</b><p>Close with Tab. Look for items in the room.</p></div>
+      <div id="thought" aria-hidden="true"></div>
+      <img id="drag" hidden alt="">
+      <button id="pause" aria-label="Pause"><span></span></button>
+      <div id="shade" hidden>
+        <section id="panel" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+          <h1 id="pauseTitle">Paused</h1>
+          <div id="controls">
+            <dl><dt>W A S D</dt><dd>Move</dd><dt>E</dt><dd>Inspect</dd><dt>Tab</dt><dd>Inventory</dd><dt>Mouse</dt><dd>Drag item</dd><dt>1 / 2</dt><dd>Pick or select</dd><dt>P</dt><dd>Pause</dd></dl>
+            <p class="touch">Tap to move or inspect.<br>Drag an item or tap it, then tap its target.</p>
+          </div>
+          <div id="tip" hidden><b>Assistance tip</b><p id="clue"></p></div>
+          <button class="menu active" id="resume">Resume</button>
+          <button class="menu" id="hints">Hints: on</button>
+          <a class="menu leave" href="../#reality">Portfolio</a>
+        </section>
+      </div>
+      <div id="end" class="scene" hidden>
+        <div id="mark" aria-label="Reality"></div>
+        <h1>End of introduction</h1>
+        <button class="menu active" id="replay">Play again</button>
+        <a class="menu leave" href="../#reality">Portfolio</a>
+      </div>
+      <div id="loading"><span>Reality</span><progress max="14" value="0" aria-label="Loading the room"></progress><button id="reload" class="menu" hidden>Try again</button></div>
+      <noscript>This story needs JavaScript. Please enable it and reload.</noscript>
+    </div>
+  </main>
+  <nav id="mobile" aria-label="Touch controls" hidden>
+    <p id="guide"></p>
+    <button id="actionTouch">Inspect</button>
+    <button id="bagTouch">Inventory</button>
+    <button id="pauseTouch">Pause</button>
+  </nav>
+  <p id="status" class="sr" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>
