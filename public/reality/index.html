@@ -45,11 +45,10 @@
         <img id="listener" src="back.png" width="120" height="173" alt="">
         <p id="saved" hidden>Autosaved</p>
         <button id="dialogue" hidden>
-          <span class="portrait"><img src="friend.png" alt="A friend" width="444" height="148"></span>
+          <span class="portrait"><img src="friend.webp" alt="A friend" width="148" height="148"></span>
           <span class="line">Careful. It’s still hot.</span><span class="advance">End</span>
         </button>
       </div>
-      <button id="back" hidden>Back</button>
       <div id="inventory" hidden>
         <button id="toggle">Inventory · Tab</button>
         <div id="slots" role="group" aria-label="Inventory"></div>
@@ -57,35 +56,35 @@
       <div id="empty" hidden><b>Inventory empty</b><p>Close with Tab. Look for items in the room.</p></div>
       <div id="thought" aria-hidden="true"></div>
       <img id="drag" hidden alt="">
-      <button id="pause" aria-label="Pause"><span></span></button>
-      <div id="shade" hidden>
-        <section id="panel" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
-          <h1 id="pauseTitle">Paused</h1>
-          <div id="controls">
-            <dl><dt>W A S D</dt><dd>Move</dd><dt>E</dt><dd>Inspect</dd><dt>Tab</dt><dd>Inventory</dd><dt>Mouse</dt><dd>Drag item</dd><dt>1 / 2</dt><dd>Pick or select</dd><dt>P</dt><dd>Pause</dd></dl>
-            <p class="touch">Tap to move or inspect.<br>Drag an item or tap it, then tap its target.</p>
-          </div>
-          <div id="tip" hidden><b>Assistance tip</b><p id="clue"></p></div>
-          <button class="menu active" id="resume">Resume</button>
-          <button class="menu" id="hints">Hints: on</button>
-          <a class="menu leave" href="../#reality">Portfolio</a>
-        </section>
-      </div>
-      <div id="end" class="scene" hidden>
-        <div id="mark" aria-label="Reality"></div>
-        <h1>End of introduction</h1>
-        <button class="menu active" id="replay">Play again</button>
-        <a class="menu leave" href="../#reality">Portfolio</a>
-      </div>
-      <div id="loading"><span>Reality</span><progress max="14" value="0" aria-label="Loading the room"></progress><button id="reload" class="menu" hidden>Try again</button></div>
-      <noscript>This story needs JavaScript. Please enable it and reload.</noscript>
     </div>
+    <button id="back" hidden>Back</button>
+    <button id="pause" aria-label="Pause"><span></span></button>
   </main>
+  <div id="shade" hidden>
+    <section id="panel" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <h1 id="pauseTitle">Paused</h1>
+      <div id="controls">
+        <dl><dt>W A S D</dt><dd>Move</dd><dt>E</dt><dd>Inspect</dd><dt>Tab</dt><dd>Inventory</dd><dt>Mouse</dt><dd>Drag item</dd><dt>1 / 2</dt><dd>Pick or select</dd><dt>P</dt><dd>Pause</dd></dl>
+        <p class="touch">Tap to move or inspect.<br>Drag an item or tap it, then tap its target.</p>
+      </div>
+      <div id="tip" hidden><b>Assistance tip</b><p id="clue"></p></div>
+      <button class="menu active" id="resume">Resume</button>
+      <button class="menu" id="hints">Hints: on</button>
+      <a class="menu leave" href="../#reality">Portfolio</a>
+    </section>
+  </div>
+  <div id="end" class="scene" hidden>
+    <div id="mark" aria-label="Reality"></div>
+    <h1>End of introduction</h1>
+    <button class="menu active" id="replay">Play again</button>
+    <a class="menu leave" href="../#reality">Portfolio</a>
+  </div>
+  <div id="loading"><span>Reality</span><progress max="14" value="0" aria-label="Loading the room"></progress><button id="reload" class="menu" hidden>Try again</button></div>
+  <noscript>This story needs JavaScript. Please enable it and reload.</noscript>
   <nav id="mobile" aria-label="Touch controls" hidden>
     <p id="guide"></p>
     <button id="actionTouch">Inspect</button>
     <button id="bagTouch">Inventory</button>
-    <button id="pauseTouch">Pause</button>
   </nav>
   <p id="status" class="sr" aria-live="polite" aria-atomic="true"></p>
 </body>

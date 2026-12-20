@@ -92,8 +92,10 @@ kbd,.key{display:grid;place-items:center;background:#15191d;border:3px solid var
 #thought span{display:inline-block;white-space:pre;vertical-align:top}
 #thought .marks{position:absolute;left:50%;top:30%;font-size:31px;color:#dce5ed}
 #shade,#end,#loading{z-index:8}
-#shade{background:#101c2f7a}
-#panel{position:absolute;right:58px;top:50%;transform:translateY(-50%);background:var(--canvas);border:3px solid var(--line);padding:24px 31px 30px;width:456px}
+/* Keep menus at the device's own size, independent of the 1280px room. */
+#shade,#end,#loading,noscript{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain}
+#shade{display:flex;padding:clamp(12px,4vw,58px);background:rgb(8 15 27 / 73%)}
+#panel{margin:auto 0 auto auto;background:var(--canvas);border:3px solid var(--line);padding:24px 31px 30px;width:min(456px,100%)}
 h1{font:400 38px/50px Silk,monospace}
 #pauseTitle{padding-bottom:14px;border-bottom:2px solid var(--line);margin-bottom:16px}
 dl{display:grid;grid-template-columns:1fr 1fr;line-height:38px}
@@ -105,40 +107,101 @@ dt{color:var(--cool)} dd{text-align:right}
 .menu:hover,.menu:focus-visible{background:var(--text);color:var(--canvas);border-color:var(--text)}
 .touch{display:none}
 #end{background:linear-gradient(#101c2fdb,#101c2fdb),url(bedroom.png) center / cover;image-rendering:pixelated;text-align:center}
-#mark{position:relative;margin:122px auto 0;width:620px;height:180px}
+#mark{position:relative;margin:clamp(36px,15vh,122px) auto 0;width:min(620px,100%);height:180px}
 #mark span{position:absolute;inset:0;font:700 144px/160px Pixel,monospace;color:#eef0f2}
 #mark span:nth-child(even){color:#009bc2}
 #end h1{font-size:26px;color:var(--cool);margin:15px 0 54px}
+#end{padding-bottom:18px}
 #loading,noscript{background:#101c2f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
 noscript{position:absolute;inset:0;z-index:12}
 #loading span{font:700 84px Pixel,monospace}
 #loading progress{width:295px;accent-color:var(--cool);height:10px}
 .sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
 #mobile{display:none}
-@media (pointer:coarse),(max-width:750px){
+@media (pointer:coarse),(max-width:850px){
   dl{display:none}.touch{display:block;line-height:1.6}
   .key,kbd{font-size:27px}
-  #pause{transform-origin:top right;scale:1.55}
+  #pause{top:6px;right:8px;width:44px;height:44px}
+  #pause span{width:16px;height:19px;border-inline-width:5px}
   #bagkey{scale:1.32;transform-origin:top left}
   #interact{scale:1.4}
-  #back{font-size:27px;width:180px;height:62px}
+  #back{top:6px;left:8px;font-size:15px;width:84px;height:44px}
   #slots{scale:1.14;transform-origin:50% 50%}
   #toggle{font-size:25px}
-  #collectHelp{font-size:25px}
+  #collectHelp{font-size:25px;top:496px}
   #thought{font-size:39px;line-height:44px}
   .line{font-size:42px}
 }
 @media (orientation:portrait) and (max-width:850px) {
-  body{align-content:center;gap:22px;height:100dvh;overflow:auto}
+  body{align-content:safe center;gap:20px;min-height:100dvh;overflow:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
   #mobile:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;max-width:95vw;justify-content:center;align-items:center}
-  #mobile p{font:400 .84rem/1.6 Silk,monospace;color:var(--muted);text-align:center;max-width:26em;flex-basis:100%;padding:0 8px}
-  #mobile button{font-size:.8rem;min-height:44px;padding:9px;border:2px solid var(--line);color:var(--text)}
+  #mobile p{font:400 15px/1.55 Silk,monospace;color:var(--muted);text-align:center;max-width:26em;flex-basis:100%;padding:0 8px}
+  #mobile button{font-size:15px;min-height:46px;padding:9px;border:2px solid var(--line);color:var(--text)}
   #mobile button:first-of-type{border-color:var(--edge)}
-  #panel{scale:1.13;transform-origin:85% 0}
   #empty,#gesture,#collectHelp{font-size:27px}
   #collectHelp{width:1100px;left:90px}
   #dialogue .line{font-size:50px}
-  .menu{font-size:29px}
+}
+@media (pointer:coarse),(max-width:850px),(max-height:590px) {
+  #panel{margin:auto;width:min(390px,100%);padding:20px;font-size:16px}
+  #pauseTitle{font-size:25px;line-height:1.3;padding-bottom:10px;margin-bottom:12px}
+  #tip{font-size:16px;padding:12px}
+  .touch,#tip p{font:500 19px/1.45 Kreon,Georgia,serif}
+  .menu{font-size:17px;margin-top:12px;width:min(100%,340px);height:auto;min-height:48px;padding:7px 10px}
+  #end{padding:8px 16px 22px}
+  #end h1{font-size:clamp(16px,4.4vw,22px);line-height:1.4;margin:0 0 25px}
+  #mark{margin:clamp(18px,14dvh,124px) auto 0}
+  #mark span{font-size:clamp(52px,18vw,130px)}
+  #loading span{font-size:clamp(42px,15vw,76px)}
+  #loading progress{width:min(78vw,295px)}
+}
+@media (max-width:850px),(pointer:coarse) {
+  #interact{scale:1.5}
+  #open kbd{display:none}
+  #open .caption{height:82px;font-size:31px;width:300px}
+  #gesture{font-size:25px}
+  #toggle{height:55px}
+  #slots{top:57px}
+  #inventory{height:140px}
+}
+@media (max-width:850px) and (orientation:portrait){
+  #getup,#bagkey,#back,#interact,#tabhelp,#doorbag,#open,#collectHelp,#gesture,#toggle,#empty,.advance{display:none}
+  #thought{font-size:48px;line-height:1.04}
+  #game:has(#inventory:not([hidden])) #thought{max-width:1240px;top:432px!important;font-size:45px}
+  #game:has(#chest:not([hidden])) #thought{top:472px!important}
+  #inventory{height:186px;background:var(--plate)}
+  #slots{top:0;left:0;right:0;bottom:0;scale:none;align-items:center;justify-content:center;gap:40px}
+  .slot{width:176px;height:176px;border-width:5px}
+  .slot img{width:96px;height:auto}
+  .slot:nth-child(n+3){display:none}
+  #findTool{height:176px;top:213px}
+  #findBook{width:176px;height:176px;top:227px;left:1040px}
+  #dialogue .line{font-size:56px;line-height:62px}
+  #pause{top:4px;right:6px}
+  #pause:before{inset:5px}
+  #mobile:not([hidden]){max-width:min(96vw,490px)}
+}
+@media (max-height:500px) and (orientation:landscape){
+  #shade{padding:10px}
+  #panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(164px,40%);grid-template-rows:repeat(3,auto);gap:8px 22px;width:min(590px,100%);padding:15px 20px}
+  #panel .menu,#tip:not([hidden])~.menu{grid-column:2;margin-top:0;align-self:center}
+  #pauseTitle{grid-column:1;grid-row:1;margin:0;align-self:center}
+  #controls,#tip{grid-column:1;grid-row:2/4;margin:0;align-self:center}
+  .touch,#tip p{font-size:17px;line-height:1.3}
+  #tip{font-size:14px;padding:7px}
+  #tip p{margin-top:6px}
+  #panel dl{line-height:24px;font-size:14px}
+  #end{display:flex;flex-direction:column;align-items:center;justify-content:safe center}
+  #mark{margin:-26px auto -38px;flex-shrink:0;height:160px}
+  #mark span{font-size:72px}
+  #end h1{font-size:17px;margin:0 0 6px}
+  .menu{min-height:44px;margin-top:9px}
+  #game{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right))}
+  #open .caption{height:97px;width:350px;font-size:35px}
+  #slots{scale:1.42}
+  #inventory{height:165px}
+  #slots{top:84px}
+  #gesture{font-size:27px}
 }
 @media (prefers-reduced-motion:reduce){
   #pause.pulse,.scene.enter{animation:none}

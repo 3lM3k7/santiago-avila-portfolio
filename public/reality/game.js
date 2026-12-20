@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const stage = $('stage');
 const game = $('game');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const touch = matchMedia('(pointer:coarse), (max-width:750px)');
+const touch = matchMedia('(pointer:coarse), (max-width:850px)');
 const places = {
   desk:    {box:[118,81,230,183],   stand:[293,318], marker:[224,91],   face:'back', say:"I'll leave it on."},
   window:  {box:[427,8,421,160],    stand:[640,266], marker:[615,49],   face:'back', say:'My eyes hurt.'},
@@ -47,8 +47,8 @@ function start(){
   $('drag').hidden = true;
   resetAttempts();
   $('hints').textContent = 'Hints: on';
-  game.focus({preventScroll:true});
   display();
+  game.focus({preventScroll:true});
   think('Where am I?',358,341,true);
 }
 function scene(name) {
@@ -70,7 +70,7 @@ function wake(){
   clearVoice();
   state.near = 'bed';
   display();
-  announce('Bedroom. Move with WASD or tap an object. E inspects it.');
+  announce(touch.matches?'Bedroom. Tap an object to move, then tap again to inspect it.':'Bedroom. Move with WASD or tap an object. E inspects it.');
 }
 // A thought is part of the story, independent of the optional hints.
 function clearVoice(){
@@ -199,7 +199,7 @@ function movement(dt){
   state.walking=(dx||dy)?state.walking+dt:0;
   pose();
   const next=nearby();
-  if(next!==state.near){state.near=next;controls();if(next)announce('E · Inspect '+next);}
+  if(next!==state.near){state.near=next;controls();if(next)announce((touch.matches?'Tap to inspect ':'E · Inspect ')+next);}
 }
 function inspect(){
   if(state.asleep)return wake();
@@ -259,6 +259,7 @@ function pause(){
   if(['end','kitchen'].includes(state.scene)||state.turnUntil)return;
   cancelDrag();keys.clear();state.paused=!state.paused;
   $('shade').hidden=!state.paused;
+  game.inert=state.paused;
   if(state.paused){
     const show=state.unread;
     $('tip').hidden=!show;
@@ -325,7 +326,8 @@ function attempt(item){
     think("The book won't work.\nWhat else do I have?",640,498,true);
     if(!reduceMotion.matches){
       const pic=slots[state.inventory.indexOf('book')].firstChild;
-      const dx=983-(333+88*state.inventory.indexOf('book'));
+      const rect=pic.getBoundingClientRect(), frame=stage.getBoundingClientRect();
+      const dx=983-(rect.left+rect.width/2-frame.left)*1280/frame.width;
       pic.animate([{transform:'translate('+dx+'px,-340px) scale(1.65)'},{transform:'translate(0,0)'}],{duration:280,easing:'ease-out'});
     }
     mobile();return;
@@ -430,7 +432,7 @@ function select(item){
   state.selected=state.selected===item?null:item;
   $('lock').classList.toggle('compatible',state.selected==='tool');
   inventory();mobile();
-  if(state.selected)announce(itemNames[item]+' selected. Click the lock or press E to try it.');
+  if(state.selected)announce(itemNames[item]+(touch.matches?' selected. Tap the lock to try it.':' selected. Click the lock or press E to try it.'));
 }
 function tryLock(){
   if(state.unlocked)return enterKitchen();
@@ -440,6 +442,8 @@ function tryLock(){
   think('What would fit?',640,477,true);
 }
 
+const desktopGetUp=$('getup').innerHTML;
+let touchUI=false;
 function controls(){
   const {near,scene,asleep,bag,teach,unlocked}=state;
   const room=scene==='room',door=scene==='door',chest=scene==='chest';
@@ -458,29 +462,42 @@ function controls(){
     $('interact').setAttribute('aria-label','Inspect '+near);
   }
   $('getup').hidden=!asleep||now<3300;
-  if(touch.matches){
-    $('getup').innerHTML='<span class="caption">Tap to get up</span>';
-    $('bagkey').textContent='Bag';
-    $('collectHelp').textContent='Tap or drag an item to your inventory';
-    $('toggle').textContent='Inventory · Close';
-    $('gesture').querySelector('span').textContent='1 · Hold item';
-    for(const k of ['tabhelp','doorbag'])$(k).querySelector('kbd').textContent='Bag';
+  if(touch.matches!==touchUI){
+    touchUI=touch.matches;
+    if(!touchUI){
+      $('getup').innerHTML=desktopGetUp;
+      $('bagkey').textContent='Tab';
+      $('collectHelp').textContent='Drag to move / Drop into a slot to collect';
+      $('toggle').textContent='Inventory · Tab';
+      $('gesture').querySelector('span').textContent='1 · Click + hold';
+      for(const k of ['tabhelp','doorbag'])$(k).querySelector('kbd').textContent='Tab';
+      $('empty').querySelector('p').textContent='Close with Tab. Look for items in the room.';
+    }else{
+      $('empty').querySelector('p').textContent='Close the bag and look around the room.';
+      $('getup').innerHTML='<span class="caption">Tap to get up</span>';
+      $('bagkey').textContent='Bag';
+      $('collectHelp').textContent='Tap or drag an item to your inventory';
+      $('toggle').textContent='Inventory · Close';
+      $('gesture').querySelector('span').textContent='1 · Hold item';
+      for(const k of ['tabhelp','doorbag'])$(k).querySelector('kbd').textContent='Bag';
+    }
   }
   mobile();
 }
 function mobile(){
   const {scene,asleep,paused,near,unlocked,selected,bag}=state;
-  $('mobile').hidden=scene==='end';
+  $('mobile').hidden=scene==='end'||paused;
   const button=$('actionTouch');
   $('bagTouch').hidden=paused||asleep||unlocked||scene==='kitchen'||scene==='chest';
-  $('pauseTouch').hidden=scene==='kitchen';$('pauseTouch').textContent=paused?'Resume':'Pause';
-  button.hidden=paused;
   $('bagTouch').textContent=bag?'Close bag':'Inventory';
   const label=asleep?'Get up':scene==='chest'?'Back':scene==='door'?(unlocked?'Open door':selected?'Use item':'Back'):scene==='kitchen'?(state.dialogue?'End':'Listen'):near?'Inspect':'Move';
+  button.hidden=paused||(bag&&scene==='room');
   button.textContent=label;
+  $('guide').hidden=scene==='kitchen'&&state.dialogue;
   $('guide').textContent=paused?'Game paused.':asleep?'Tap to get up. Turn your phone sideways for a larger view.':
-    scene==='chest'?'Tap an item or drag it to a slot.':scene==='door'?(unlocked?'The lock clicks.':selected?'Tap the lock to try it.':'Open your inventory and try an item.'):
-    scene==='kitchen'?(state.dialogue?'“Careful. It’s still hot.”':'Someone is cooking.'):bag?(state.inventory.length?'Your inventory':'Your inventory is empty.'):
+    scene==='chest'?(state.inventory.length===2?'Both items are in your bag.':'Tap an item or drag it to a slot.'):
+    scene==='door'?(unlocked?'The lock clicks.':selected?'Tap the lock to try the '+itemNames[selected].toLowerCase()+'.':bag?(state.inventory.length?'Choose an item, then tap the lock.':'Your bag is empty. Go back to the room.'):'Open your inventory and try an item.'):
+    scene==='kitchen'?'Someone is cooking.':bag?(state.inventory.length?'Your inventory':'Your inventory is empty.'):
     near?'Tap the '+near+' to inspect it.':'Tap the room to move.';
 }
 function display(){
@@ -495,6 +512,7 @@ function display(){
   $('dialogue').hidden=!state.dialogue;
   $('lock').classList.toggle('compatible',scene==='door'&&state.selected==='tool');
   $('shade').hidden=!state.paused;
+  game.inert=state.paused || scene==='end';
   pose();inventory();controls();
 }
 function action(){
@@ -558,7 +576,7 @@ function tick(t){
     if(state.scene==='room'&&!state.bag&&!state.asleep)movement(dt);
     if(state.turnUntil && now>=state.turnUntil){
       state.turnUntil=0;state.unlocked=true;state.bag=false;
-      $('drag').hidden=true;display();announce('The lock clicks. Press E to open the door.');
+      $('drag').hidden=true;display();announce(touch.matches?'The lock clicks. Tap Open door.':'The lock clicks. Press E to open the door.');
     }
     if(state.scene==='kitchen'&&!state.dialogue&&now-state.kitchenAt>=1230)speak();
     if((state.flashUntil && now>state.flashUntil)||(state.returnUntil && now>state.returnUntil)){
@@ -589,7 +607,7 @@ $('chest').onclick=e=>{
 };
 const actions = {
   getup:wake, interact:inspect, bagkey:toggleBag, toggle:toggleBag, doorbag:toggleBag,
-  tabhelp:toggleBag, back:goBack, pause, resume:pause, pauseTouch:pause,
+  tabhelp:toggleBag, back:goBack, pause, resume:pause,
   open:enterKitchen, lock:tryLock, replay:start, bagTouch:toggleBag,
   actionTouch:()=>{
     if(state.scene==='chest'||(state.scene==='door'&&!state.selected&&!state.unlocked))goBack();
@@ -626,7 +644,7 @@ for(const [top,bottom,shift]of [[0,68,0],[68,78,12],[78,106,0],[106,118,-12],[11
   $('mark').append(slice);
 }
 async function boot(){
-  const urls=['bedroom.png','sleep.png','front.png','back.png','right.png','chest.png','door.png','tool.png','book.png','mouse.png','kitchen.png','friend.png','fabric.svg','thought.svg'];
+  const urls=['bedroom.png','sleep.png','front.png','back.png','right.png','chest.png','door.png','tool.png','book.png','mouse.png','kitchen.png','friend.webp','fabric.svg','thought.svg'];
   const meter=document.querySelector('progress');
   try{
     await Promise.all([

@@ -137,10 +137,13 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
               <h3>Reality</h3>
               <p>A top-down narrative game about piecing together memories. My design challenge: teach players how to move and use objects without pulling them out of the story.</p>
               <p class="meta">UX research · Interaction design · Figma · JavaScript</p>
-              <a class="button play-intro" href="/reality/">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2v14l11-7Z" fill="currentColor"/></svg>
-                Play the intro
-              </a>
+              <div class="demo-links">
+                <a class="button play-intro" href="/reality/">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2v14l11-7Z" fill="currentColor"/></svg>
+                  Play the intro
+                </a>
+                <a class="repo-link" href="https://github.com/3lM3k7/santiago-avila-portfolio/tree/main/public/reality" aria-label="View Reality code on GitHub">View code <svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+              </div>
               <details>
                 <summary>Read the case study</summary>
                 <h4>What did players see?</h4>
@@ -197,9 +200,17 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
         <div class="wrap">
           <h2>Let’s build something<br />playable<span>.</span></h2>
           <div>
-            {bookingUrl && <a class="button" href={bookingUrl}>Book a call <svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></a>}
-            <a href={contact} class={bookingUrl ? "underline" : "button"}>Email me <span aria-hidden="true"><svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a>
-            <p>{profile.email}</p>
+            <div class="contact-actions">
+              {bookingUrl && <a class="button" href={bookingUrl}>Book a call <svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></a>}
+              <a href={contact} class={bookingUrl ? "underline" : "button"}>Email me <span aria-hidden="true"><svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a>
+            </div>
+            <p class="email-line">
+              <span id="email-address">{profile.email}</span>
+              <button type="button" class="copy-email" aria-label="Copy email address" hidden>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+                <span role="status">Copy</span>
+              </button>
+            </p>
           </div>
         </div>
       </section>
@@ -228,6 +239,27 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
       </div>
     </dialog>
     <script>
+      const email = document.querySelector<HTMLElement>('#email-address')!;
+      const copyEmail = document.querySelector<HTMLButtonElement>('.copy-email')!;
+      const copyLabel = copyEmail.querySelector('span')!;
+      copyEmail.hidden = false;
+      let resetCopy: number;
+      copyEmail.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(email.innerText);
+          copyLabel.textContent = 'Copied';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(email);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          copyLabel.textContent = 'Selected';
+        }
+        window.clearTimeout(resetCopy);
+        resetCopy = window.setTimeout(() => {copyLabel.textContent = 'Copy';}, 3000);
+      });
+
       const viewer = document.querySelector<HTMLDialogElement>('#viewer')!;
       const title = viewer.querySelector('#image-title')!;
       const description = viewer.querySelector('.description')!;
@@ -272,6 +304,7 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
           select(n);
           step(0);
           viewer.showModal();
+          viewer.scrollTo(0, 0);
           viewer.addEventListener('close', () => {
             if (document.activeElement === document.body) thumbs[index].focus({preventScroll:true});
           }, {once:true});
@@ -296,6 +329,7 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
       viewer.querySelector('.next')!.addEventListener('click', () => step(1));
       viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
       viewer.addEventListener('keydown', e => {
+        if (imageArea.classList.contains('zoomed')) return;
         if (e.key === 'ArrowLeft') step(-1);
         if (e.key === 'ArrowRight') step(1);
       });
