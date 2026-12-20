@@ -6,7 +6,7 @@ const { project, slides, width, height, credit } = Astro.props;
     {slides.map((slide, i) =>
       <figure id={slide.id}>
         <a class="art" href={slide.src} data-open={i} aria-label={'Enlarge ' + project + ': ' + slide.name}>
-          <img width={width} height={height} loading="lazy" src={slide.src} alt={slide.alt} />
+          <img width={slide.width ?? width} height={slide.height ?? height} loading="lazy" src={slide.src} alt={slide.alt} />
         </a>
         <figcaption>{slide.caption}</figcaption>
       </figure>
@@ -16,7 +16,7 @@ const { project, slides, width, height, credit } = Astro.props;
     <div class="thumbs" role="group" aria-label={project + " screens"}>
       {slides.map((slide, i) =>
         <button type="button" data-index={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={slide.id} aria-label={slide.name} title={slide.name}>
-          <img src={slide.src} width={width} height={height} alt="" loading="lazy" />
+          <img src={slide.src} width={slide.width ?? width} height={slide.height ?? height} alt="" loading="lazy" />
         </button>
       )}
     </div>

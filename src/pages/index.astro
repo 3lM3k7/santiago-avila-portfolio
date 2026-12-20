@@ -4,24 +4,25 @@ import Gallery from '../Gallery.astro';
 
 const reality = [
   {
-    id: 'bedroom', name: 'First move', src: '/media/bedroom.png',
-    alt: 'The WASD keys appear beside the bed in a room lit by moonlight.',
-    caption: 'The first movement prompt appears where the player wakes up.'
+    id: 'bedroom', name: 'Waking up', src: '/media/waking-up.png',
+    width: 1280, height: 720,
+    alt: 'A boy with a bandaged head lies in bed. Blue light falls across the room.',
+    caption: '“Where am I?”'
   },
   {
-    id: 'chest', name: 'Search the chest', src: '/media/chest.png',
-    alt: 'Inside the chest, a screwdriver lies among letters, a clock and other keepsakes.',
-    caption: 'The screwdriver is tucked among keepsakes. Players drag it into a free slot.'
+    id: 'chest', name: 'Keepsakes', src: '/reality/chest.png', height: 720,
+    alt: 'An open chest holds letters, books, folded clothes and a wooden horse.',
+    caption: '“Do I know this book?”'
   },
   {
-    id: 'door', name: 'Locked door', src: '/media/door.png',
-    alt: 'The screwdriver moves from the inventory toward the lock on a blue door.',
-    caption: 'The revised instruction names the exact target: release on the lock.'
+    id: 'door', name: 'The door', src: '/reality/door.png',
+    alt: 'Light from the window falls across a closed door with a brass handle.',
+    caption: '“It’s locked.”'
   },
   {
-    id: 'bridge', name: 'Bridge memory', src: '/media/bridge.png',
-    alt: 'Two friends share a quiet moment on a wooden bridge at night.',
-    caption: 'A memory takes over the whole screen, leaving the inventory behind.'
+    id: 'bridge', name: 'The bridge', src: '/media/bridge.png',
+    alt: 'Two figures face each other on a wooden bridge at night.',
+    caption: '“Have we been here before?”'
   }
 ];
 
@@ -65,7 +66,7 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Santiago Avila | Interaction Designer &amp; Junior Developer</title>
-    <meta name="description" content="Santiago Avila is an interaction designer and junior developer in Bogotá. Explore Reality, a narrative game UX case study, and Lumen, a personal study tutor." />
+    <meta name="description" content="Santiago Avila is an interaction designer and junior developer in Bogotá. Play the opening of Reality, a narrative game about memory, and explore Lumen, a personal study tutor." />
     <meta name="theme-color" content="#fff7e8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={website} />
@@ -73,7 +74,7 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
     <meta property="og:type" content="website" />
     <meta property="og:url" content={website} />
     <meta property="og:image" content={website + "media/bridge.png"} />
-    <meta property="og:image:alt" content="A pixel art memory of two friends on a bridge in Reality." />
+    <meta property="og:image:alt" content="Two figures on a moonlit bridge in Reality." />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fredoka.woff2" crossorigin />
   </head>
   <body id="top">
@@ -85,8 +86,7 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
       <nav aria-label="Main">
         <a href="#work">Work</a>
         <a href="#about">About</a>
-        <a href="#notes">Notes</a>
-        <a class="outline" href="#contact">Get in touch <span aria-hidden="true"><svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a>
+        <a class="outline" href="#contact"><span class="contact-long">Get in touch</span><span class="contact-short">Contact</span> <span aria-hidden="true"><svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a>
       </nav>
     </header>
 
@@ -105,7 +105,7 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
                 <path fill="#f27345" d="M4 21C121 3 278 0 394 10Q408 12 397 17C274 14 122 18 6 32Q-3 30 4 21Z"/>
               </svg>
             </em></h1>
-            <p class="intro">I’m an interaction designer and junior developer. I design how players learn to move, use objects and make choices in narrative games.</p>
+            <p class="intro">I’m an interaction designer and junior developer. I make games where you piece together a story by exploring the world around you.</p>
             <div class="actions">
               <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
               <a class="underline" href={profile.cv} target="_blank" rel="noopener">View CV <span aria-hidden="true"><svg class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span><span class="sr"> (PDF, opens in a new tab)</span></a>
@@ -115,12 +115,12 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
             <svg class="rays" viewBox="0 0 90 74" fill="none" aria-hidden="true">
               <path d="M6 56 36 9m-7 51L73 30M48 68l33-4" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
             </svg>
-            <a href="/media/bridge.png" class="bridge-open" aria-label="Enlarge the bridge memory from Reality">
-              <img width="1536" height="864" fetchpriority="high" src="/media/bridge.png" alt="Two friends on a moonlit bridge, surrounded by trees and reflected light."/>
+            <a href="/media/bridge.png" class="bridge-open" aria-label="Enlarge the bridge scene from Reality">
+              <img width="1536" height="864" fetchpriority="high" src="/media/bridge.png" alt="Two figures stand on a moonlit bridge, surrounded by trees and reflected light."/>
             </a>
             <figcaption>
-              <a href="#reality" aria-label="See the Reality case study">
-                <strong>Reality</strong><span>Memory on the bridge</span>
+              <a href="#reality" aria-label="Explore Reality">
+                <strong>Reality</strong><span>The bridge</span>
                 <span class="arrow" aria-hidden="true"><svg class="diagonal down" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
               </a>
             </figcaption>
@@ -128,33 +128,21 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
         </div>
       </section>
 
-      <section id="work" class="ink">
+      <section id="work" class="ink" aria-labelledby="projects">
         <div class="wrap">
-          <div class="section-title"><h2>Selected work<span>.</span></h2><div class="rule"></div><span class="count">01 — 02</span></div>
+          <h2 class="sr" id="projects">Projects</h2>
           <article id="reality" class="case">
             <div class="copy">
-              <p class="eyebrow">01 <b>/</b> FlyRank UX/UI capstone</p>
+              <p class="eyebrow">01 <b>/</b> Narrative game</p>
               <h3>Reality</h3>
-              <p>A top-down narrative game about piecing together memories. My design challenge: teach players how to move and use objects without pulling them out of the story.</p>
-              <p class="meta">UX research · Interaction design · Figma · JavaScript</p>
-              <div class="demo-links">
-                <a class="button play-intro" href="/reality/">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2v14l11-7Z" fill="currentColor"/></svg>
-                  Play the intro
-                </a>
-                <a class="repo-link" href="https://github.com/3lM3k7/santiago-avila-portfolio/tree/main/public/reality" aria-label="View Reality code on GitHub">View code <svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
-              </div>
-              <details>
-                <summary>Read the case study</summary>
-                <h4>What did players see?</h4>
-                <p>Both reviewers of my static wireframes recognized the projected WASD keys. At the door, one thought of dragging the screwdriver to the lock. The other looked for screws to remove.</p>
-                <h4>What changed?</h4>
-                <p>Moving the screwdriver closer to the lock would break the order in which items fill the inventory. I kept the order and made the drop target explicit in the door instructions.</p>
-                <h4>What’s next?</h4>
-                <p>Watch new players try the lock in the playable introduction. Can they tell where to drop the object and recover after trying the wrong one?</p>
-              </details>
+              <p>You wake up in a room you don’t recognize. Why does the voice in the kitchen sound so familiar?</p>
+              <p class="meta">Interaction design · Game development</p>
+              <a class="button play-intro" href="/reality/">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2v14l11-7Z" fill="currentColor"/></svg>
+                Play the intro
+              </a>
             </div>
-            <Gallery project="Reality" slides={reality} width="1536" height="864" credit="Interface studies · AI-assisted pixel art · Work in progress" />
+            <Gallery project="Reality" slides={reality} width="1536" height="864" credit="In development · AI-assisted pixel art" />
           </article>
           <article class="case" id="lumen">
             <div class="copy">
@@ -185,15 +173,6 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
             <a href={profile.cv}>CV (PDF) <svg aria-hidden="true" class="diagonal" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
           </div>
         </div>
-      </section>
-
-      <section id="notes" class="wrap notes">
-        <h2>Field notes<span>.</span></h2>
-        <details>
-          <summary><span>Why the hint counter resets</span></summary>
-          <p>Two players can spend the same amount of time in a room. One is exploring, while the other is stuck. Counting minutes alone would interrupt both.</p>
-          <p>In my Reality prototype, a failed attempt only counts for the current step. If you make seven mistakes before picking up the screwdriver, your first mistake at the lock is still your first. The pause icon lights up when a hint is ready. You choose when to read it.</p>
-        </details>
       </section>
 
       <section class="contact" id="contact">
@@ -295,6 +274,7 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
           step = (by) => {
             select(index + by);
             const large = figures[index].querySelector('img')!.cloneNode() as HTMLImageElement;
+            imageArea.classList.toggle('pixel-art', project === 'Reality');
             large.loading = 'eager';
             imageArea.replaceChildren(large);
             setZoom(false);
