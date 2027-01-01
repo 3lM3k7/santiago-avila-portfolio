@@ -66,8 +66,8 @@ h3 {font-size:clamp(2.4rem,4vw,3.35rem);margin:12px 0 18px}
 .actions,.links {margin-top:31px;gap:28px;flex-wrap:wrap}
 .showcase {position:relative;isolation:isolate;border:7px solid var(--paper);border-radius:24px;
   background:var(--paper);box-shadow:0 0 0 2px var(--ink),6px 9px 0 var(--coral)}
-.bridge-open,.art {display:block;cursor:zoom-in;position:relative}
-.bridge-open img {border-radius:16px 16px 7px 7px;width:100%}
+.showcase-open,.art {display:block;cursor:zoom-in;position:relative}
+.showcase-open img {border-radius:16px 16px 7px 7px;width:100%}
 .showcase figcaption a {display:flex;align-items:center;gap:17px;font-size:.91rem;color:var(--ink);padding:13px 12px 6px}
 .showcase strong {font:550 1.55rem var(--round)}
 .showcase figcaption span:first-of-type {border-left:1px solid #79808a;padding-left:17px;font-weight:600}
@@ -118,7 +118,7 @@ details p {margin-top:12px}
 .thumbs {width:min(80%,555px)}
 .thumbs button {min-height:44px;padding:3px;border-radius:10px;border:2px solid transparent;flex:1;min-width:0}
 .thumbs img {border-radius:6px}
-#reality .art img,.bridge-open img,#viewer .large-image.pixel-art img {image-rendering:pixelated}
+#reality .art img,.showcase-open img,#viewer .large-image.pixel-art img {image-rendering:pixelated}
 #reality .art img,#reality .thumbs img {aspect-ratio:16/9;object-fit:cover}
 #reality figcaption {color:var(--aqua);font-weight:650}
 .thumbs button:hover {border-color:var(--paper)}
@@ -236,7 +236,7 @@ footer {gap:20px;padding:27px 0;font-size:.86rem;font-weight:700}
   h1 {font-size:clamp(3.2rem,13.8vw,4.8rem)}
   .intro {font-size:1.02rem}
   .showcase {margin-top:55px;width:98%;border-width:5px;border-radius:18px;box-shadow:0 0 0 1.7px var(--ink),4px 6px 0 var(--coral)}
-  .bridge-open img {border-radius:12px 12px 5px 5px}
+  .showcase-open img {border-radius:12px 12px 5px 5px}
   .showcase figcaption a {gap:10px;padding:9px 5px 4px}
   .showcase figcaption span:first-of-type {font-size:.875rem;padding-left:10px;line-height:1.35}
   .arrow {flex-shrink:0}

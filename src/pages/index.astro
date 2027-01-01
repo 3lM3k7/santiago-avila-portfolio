@@ -2,6 +2,13 @@
 import '../style.css';
 import Gallery from '../Gallery.astro';
 
+const featuredScene = {
+  id: 'river-path', name: 'River path', src: '/reality/screenshots/reality-river-path.png',
+  width: 1280, height: 720,
+  alt: 'The bandaged protagonist looks across the river toward a pine forest at dusk.',
+  caption: '“I can hear the water.”'
+};
+
 const reality = [
   {
     id: 'bedroom', name: 'Waking up', src: '/reality/screenshots/reality-bedroom.webp',
@@ -19,11 +26,7 @@ const reality = [
     alt: 'A close view of the locked blue door with a brass handle.',
     caption: '“It’s locked.”'
   },
-  {
-    id: 'bridge', width: 1536, height: 864, name: 'The bridge', src: '/media/bridge.png',
-    alt: 'Two figures face each other on a wooden bridge at night.',
-    caption: '“Have we been here before?”'
-  }
+  featuredScene
 ];
 
 const lumen = [
@@ -96,8 +99,8 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
     <meta property="og:title" content="Santiago Avila • Ideas made playable" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={website} />
-    <meta property="og:image" content={website + "media/bridge.png"} />
-    <meta property="og:image:alt" content="Two figures on a moonlit bridge in Reality." />
+    <meta property="og:image" content={new URL(featuredScene.src, website).href} />
+    <meta property="og:image:alt" content={featuredScene.alt} />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fredoka.woff2" crossorigin />
   </head>
   <body id="top">
@@ -138,12 +141,12 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
             <svg class="rays" viewBox="0 0 90 74" fill="none" aria-hidden="true">
               <path d="M6 56 36 9m-7 51L73 30M48 68l33-4" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
             </svg>
-            <a href="/media/bridge.png" class="bridge-open" aria-label="Enlarge the bridge scene from Reality">
-              <img width="1536" height="864" fetchpriority="high" src="/media/bridge.png" alt="Two figures stand on a moonlit bridge, surrounded by trees and reflected light."/>
+            <a href={featuredScene.src} class="showcase-open" data-scene={featuredScene.id} aria-label={'Enlarge Reality – ' + featuredScene.name}>
+              <img width={featuredScene.width} height={featuredScene.height} fetchpriority="high" src={featuredScene.src} alt={featuredScene.alt}/>
             </a>
             <figcaption>
               <a href="#reality" aria-label="Explore Reality">
-                <strong>Reality</strong><span>The bridge</span>
+                <strong>Reality</strong><span>{featuredScene.name}</span>
                 <span class="arrow" aria-hidden="true"><svg class="diagonal down" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
               </a>
             </figcaption>
@@ -172,7 +175,7 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
                 <a href="/reality/Player_Guide.pdf" target="_blank" rel="noopener">Player guide <span>PDF <svg class="diagonal" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a>
               </div>
             </div>
-            <Gallery project="Reality" slides={reality} width="1280" height="720" credit="Full game · v1.1 · English · AI-assisted pixel art" />
+            <Gallery project="Reality" slides={reality} width="1280" height="720" credit="Full game · v1.1 · English" />
           </article>
           <article class="case" id="lumen">
             <div class="copy">
@@ -343,10 +346,11 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
           e.preventDefault();
           open(i);
         }));
-        const bridge = figures.findIndex(figure => figure.id === 'bridge');
-        if (bridge >= 0) document.querySelector('.bridge-open')!.addEventListener('click', e => {
+        const cover = document.querySelector<HTMLAnchorElement>('.showcase-open');
+        const featuredIndex = figures.findIndex(figure => figure.id === cover?.dataset.scene);
+        if (featuredIndex >= 0) cover?.addEventListener('click', e => {
           e.preventDefault();
-          open(bridge);
+          open(featuredIndex);
         });
         select(0);
         gallery.classList.add('ready');

@@ -34,7 +34,7 @@ Progress stays in this browser profile on this device. Return through the same a
 
 ## Design and credits
 
-Created for the FlyRank UX/UI track. The game uses JavaScript, Canvas and Web Audio. The artwork is AI-assisted. Assistance runs locally and lets you decide when to read a hint.
+Created for the FlyRank UX/UI track. The game uses JavaScript, Canvas and Web Audio. Players choose when to read a hint.
 
 [Sound credits](Licenses/Audio.txt) · [Font and motion notices](Licenses/) · [Portfolio](https://santiago-avila-portfolio.pages.dev/#reality)
 
