@@ -4,23 +4,23 @@ import Gallery from '../Gallery.astro';
 
 const reality = [
   {
-    id: 'bedroom', name: 'Waking up', src: '/media/waking-up.png',
+    id: 'bedroom', name: 'Waking up', src: '/reality/screenshots/reality-bedroom.webp',
     width: 1280, height: 720,
     alt: 'A boy with a bandaged head lies in bed. Blue light falls across the room.',
     caption: '“Where am I?”'
   },
   {
-    id: 'chest', name: 'Keepsakes', src: '/reality/chest.png', height: 720,
-    alt: 'An open chest holds letters, books, folded clothes and a wooden horse.',
+    id: 'chest', name: 'Keepsakes', src: '/reality/screenshots/reality-chest.webp',
+    alt: 'An open chest holds a photograph, a toy car, a teddy bear and a stack of papers.',
     caption: '“Do I know this book?”'
   },
   {
-    id: 'door', name: 'The door', src: '/reality/door.png',
-    alt: 'Light from the window falls across a closed door with a brass handle.',
+    id: 'door', name: 'The door', src: '/reality/screenshots/reality-door.webp',
+    alt: 'A close view of the locked blue door with a brass handle.',
     caption: '“It’s locked.”'
   },
   {
-    id: 'bridge', name: 'The bridge', src: '/media/bridge.png',
+    id: 'bridge', width: 1536, height: 864, name: 'The bridge', src: '/media/bridge.png',
     alt: 'Two figures face each other on a wooden bridge at night.',
     caption: '“Have we been here before?”'
   }
@@ -49,6 +49,29 @@ const lumen = [
   }
 ];
 
+const forma = [
+  {
+    id: 'proposals', name: 'Design proposals', src: '/media/forma-proposals.webp',
+    alt: 'A short Spanish description and nine button designs labeled Explorar.',
+    caption: 'One description generates nine starting points for the same button.'
+  },
+  {
+    id: 'editor', name: 'Style editor', src: '/media/forma-editor.webp',
+    alt: 'The editor shows a button beside controls for its shape, color and type.',
+    caption: 'Change a detail and see how it reads across button states.'
+  },
+  {
+    id: 'saved', name: 'Saved designs', src: '/media/forma-saved.webp',
+    alt: 'A saved button named Aurora in the browser’s local design library.',
+    caption: 'Save a design in this browser and come back to it later.'
+  },
+  {
+    id: 'variants', name: 'Variant testing', src: '/media/forma-states.webp',
+    alt: 'A button in its hover state, with size and hierarchy controls and a matching code.',
+    caption: 'Try a state and see the exact name a developer would use.'
+  }
+];
+
 // Set this to an empty string to hide booking while keeping email available.
 const bookingUrl = 'https://calendar.app.google/1dMnPansEWdomzrU9';
 const profile = {
@@ -66,7 +89,7 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Santiago Avila | Interaction Designer &amp; Junior Developer</title>
-    <meta name="description" content="Santiago Avila is an interaction designer and junior developer in Bogotá. Play the opening of Reality, a narrative game about memory, and explore Lumen, a personal study tutor." />
+    <meta name="description" content="Santiago Avila is an interaction designer and junior developer in Bogotá. Play Reality, a game about memory, explore Lumen, a study tutor, and try Forma, a UI design tool." />
     <meta name="theme-color" content="#fff7e8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={website} />
@@ -137,12 +160,19 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
               <h3>Reality</h3>
               <p>You wake up in a room you don’t recognize. Why does the voice in the kitchen sound so familiar?</p>
               <p class="meta">Interaction design · Game development</p>
-              <a class="button play-intro" href="/reality/">
+              <a class="button try-project" href="/reality/" target="_blank" rel="noopener">
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2v14l11-7Z" fill="currentColor"/></svg>
-                Play the intro
+                Play Reality<span class="sr"> in a new tab</span>
               </a>
+              <div class="game-links">
+                <a href="/reality/Reality_Windows_1.1_EN.zip" download>
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+                  Download for Windows <span>ZIP · 8.6 MB</span>
+                </a>
+                <a href="/reality/Player_Guide.pdf" target="_blank" rel="noopener">Player guide <span>PDF <svg class="diagonal" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a>
+              </div>
             </div>
-            <Gallery project="Reality" slides={reality} width="1536" height="864" credit="In development · AI-assisted pixel art" />
+            <Gallery project="Reality" slides={reality} width="1280" height="720" credit="Full game · v1.1 · English · AI-assisted pixel art" />
           </article>
           <article class="case" id="lumen">
             <div class="copy">
@@ -156,6 +186,23 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
               </details>
             </div>
             <Gallery project="Lumen" slides={lumen} width="1366" height="800" credit="Working prototype · Personal study sessions" />
+          </article>
+          <article class="case" id="forma">
+            <div class="copy">
+              <p class="eyebrow">03 <b>/</b> UI design tool</p>
+              <h3>Forma</h3>
+              <p>It’s easy to miss a button state when you draw each version by hand. Describe a component, edit a proposal and test how it responds.</p>
+              <p class="meta">Design systems · Front-end development</p>
+              <a class="button try-project" href="/forma/" target="_blank" rel="noopener">
+                Try Forma <svg class="diagonal" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 13 13 3M3 3h10v10"/></svg><span class="sr"> in a new tab</span>
+              </a>
+              <details>
+                <summary>How to try the demo</summary>
+                <p>Choose <b lang="es">Crear</b>, describe a button and select <b lang="es">Generar propuestas</b>. Use <b lang="es">Editar</b> to change it, <b lang="es">Guardar</b> to save it and <b lang="es">Probar variantes</b> to test it.</p>
+                <p>The Spanish demo runs locally in your browser. It checks 45 button, 30 input and 16 card variants against a matrix prepared with DeepSeek.</p>
+              </details>
+            </div>
+            <Gallery project="Forma" slides={forma} width="1366" height="840" credit="A6 prototype · Spanish interface · 91 variants" />
           </article>
         </div>
       </section>
@@ -195,7 +242,7 @@ const website = 'https://santiago-avila-portfolio.pages.dev/';
       </section>
     </main>
     <footer class="wrap">
-      <span>© 2026 Santiago Avila Mosquera</span>
+      <span>© 2026–{new Date().getFullYear()} Santiago Avila Mosquera</span>
       <a href="#top">Back to top ↑</a>
     </footer>
     <dialog aria-labelledby="image-title" id="viewer">

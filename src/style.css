@@ -88,8 +88,13 @@ h3 {font-size:clamp(2.4rem,4vw,3.35rem);margin:12px 0 18px}
 .case .copy .meta {margin-top:16px;font-size:.94rem;color:#b4c9d8;font-weight:600}
 
 
-.case .play-intro {margin-top:23px;background:var(--aqua);color:var(--ink);box-shadow:0 4px 0 var(--teal)}
-.case .play-intro:hover {background:var(--paper);transform:translateY(-2px)}
+.case .try-project {margin-top:23px;background:var(--aqua);color:var(--ink);box-shadow:0 4px 0 var(--teal)}
+.case .try-project:hover {background:var(--paper);transform:translateY(-2px)}
+.game-links {margin-top:18px;display:flex;flex-direction:column;align-items:flex-start}
+.game-links a {min-height:44px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.95rem;font-weight:800}
+.game-links a:hover {color:var(--aqua);text-decoration:underline;text-underline-offset:4px}
+.game-links span {color:#b4c9d8;font-size:.81rem;font-weight:600}
+#forma .gallery .art {background:#eceaff}
 .case details {margin-top:16px}
 summary {list-style:none;font-weight:800;display:flex;align-items:center;gap:14px;line-height:1.35}
 summary::-webkit-details-marker {display:none}
@@ -276,7 +281,7 @@ footer {gap:20px;padding:27px 0;font-size:.86rem;font-weight:700}
   nav a.outline {padding:8px 10px}
   h1 {font-size:clamp(2.6rem,14.2vw,2.97rem)}
   .eyebrow {font-size:.79rem;letter-spacing:.045em}
-  .case .play-intro {font-size:.93rem}
+  .case .try-project {font-size:.93rem}
   .links {gap:8px;font-size:.905rem;justify-content:space-between}
   h2 {font-size:2.05rem}
   .actions {font-size:.92rem;gap:10px}

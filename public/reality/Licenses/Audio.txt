@@ -1,0 +1,44 @@
+REALITY / WINDOW BLUE   1.1   •   SOUND CREDITS
+
+Original score for Reality: Window Blue / Attic / Night / Dawn.
+Instrumental music generated for the game with OpenAI Sound, edited into four
+cues, levelled, faded and encoded for offline playback. This score, the game
+and its artwork are NOT covered by the CC0 notices below.
+
+External sound effects and ambience — CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+• Kenney — Interface Sounds
+  https://kenney.nl/assets/interface-sounds
+  https://github.com/Calinou/kenney-interface-sounds
+  click_001, click_003, back_001, drop_001, confirmation_001, switch_002,
+  select_006 and glitch_001. Edited for click, move, back, pick, ok, latch,
+  TV interference and three nonverbal dialogue sounds. Alan, Jax and Aileen
+  use different slices, envelopes, combinations and playback rates.
+• Kenney — Impact Sounds (impact wood medium)
+  https://kenney.nl/assets/impact-sounds
+  https://github.com/ricardo/overlay-motion/blob/main/docs/sfx-library.md
+  kenney-impact-wood.ogg: wood contact and layered indoor footstep.
+
+OpenGameArt field recordings / source and author:
+• Forest Ambience — TinyWorlds
+  https://opengameart.org/content/forest-ambience
+• Crickets Ambient Noise - loopable — Wolfgang_
+  https://opengameart.org/content/crickets-ambient-noise-loopable
+• Fireplace Sound loop — PagDev
+  https://opengameart.org/content/fireplace-sound-loop
+• Fantozzi's Footsteps — Fantozzi (submitted by qubodup), SandL1
+  https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+  Source copies: forest.ogg, crickets.mp3, fire.ogg and grass.ogg
+  https://github.com/BrenoBertucci/Terrarium/blob/main/assets/audio/CREDITS.md
+• Park Ambiences — Thimras (park_ambience_river.wav)
+  https://opengameart.org/content/park-ambiences
+• Short Wind Sound — Nukaze
+  https://opengameart.org/content/short-wind-sound
+  Source copies: stream.ogg and wind-rush.ogg
+  https://github.com/shotah/penguin_pass/blob/main/docs/assets.md
+
+Recordings were trimmed, filtered, levelled, crossfaded where appropriate,
+and re-encoded. The game mixes them by location and narrative state.
+The procedural knocks, air effects and distant siren use Web Audio.
+No streaming or remote assets are needed at runtime.
